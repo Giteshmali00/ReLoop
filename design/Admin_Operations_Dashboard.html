@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Operations Dashboard — ReLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="19e75d4c0ad7916a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EFEFFF',
+        'on-primary-tint': '#002682',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#3C1C00',
+        'secondary-tint': '#FFEDE3',
+        'on-secondary-tint': '#663500',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A73400',
+        'on-tertiary-container': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D9D9E5',
+        'surface-bright': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2E3039',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B7C4FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Admin App Shell Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-9 h-9 rounded bg-inverse-surface text-inverse-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface leading-none">ReLoop Admin</span>
+            <span class="font-label text-label-sm text-on-surface-variant">MET Pilot Operations</span>
+          </span>
+        </a>
+
+        <nav aria-label="Admin navigation" class="hidden md:flex items-center gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-current="page" class="px-3.5 py-2 rounded font-label text-label-lg bg-primary-tint text-on-primary-tint">Overview</a>
+          <a href="../admin-verifications/AdminVerifications.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Verifications</a>
+          <a href="../admin-listings/AdminListings.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Moderation</a>
+          <a href="../admin-handovers/AdminHandovers.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Handovers &amp; Reports</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-md">Ops Admin · P. Nair</span>
+        <a href="../auth/Auth.html" class="px-3 py-1.5 rounded border border-outline-variant font-label text-label-md text-on-surface-variant hover:border-primary hover:text-primary">Sign out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-page-margin py-8 flex flex-col gap-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Operations overview</h1>
+        <p class="font-body text-body-md text-on-surface-variant mt-1">All counts reconcile directly to persisted MongoDB records. Zero values display as 0.</p>
+      </div>
+      <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">Updated: 03 Dec 2026, 00:18 IST</span>
+    </div>
+
+    <!-- Queue & North Star Metrics -->
+    <section aria-label="Operational metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+      <a href="../admin-verifications/AdminVerifications.html" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2 hover:border-primary transition-colors duration-state-change">
+        <header class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md text-on-surface">Pending Verifications</h2>
+          <span class="font-mono text-headline-md text-primary tabular-nums">4</span>
+        </header>
+        <p class="font-body text-body-sm text-on-surface-variant">SLA: 2 college business days · Oldest 14h</p>
+      </a>
+
+      <a href="../admin-listings/AdminListings.html" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2 hover:border-primary transition-colors duration-state-change">
+        <header class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md text-on-surface">Pending Listings</h2>
+          <span class="font-mono text-headline-md text-primary tabular-nums">6</span>
+        </header>
+        <p class="font-body text-body-sm text-on-surface-variant">Includes 2 Clearance bundles</p>
+      </a>
+
+      <a href="../admin-handovers/AdminHandovers.html" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2 hover:border-primary transition-colors duration-state-change">
+        <header class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md text-on-surface">Open Reports</h2>
+          <span class="font-mono text-headline-md text-error tabular-nums">1</span>
+        </header>
+        <p class="font-body text-body-sm text-on-surface-variant">1 P0 safety/misleading report</p>
+      </a>
+
+      <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+        <header class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md text-on-surface">Mutually Confirmed</h2>
+          <span class="font-mono text-headline-md text-success tabular-nums">18</span>
+        </header>
+        <p class="font-body text-body-sm text-on-surface-variant tabular-nums">North Star this month · Force-completed: 1</p>
+      </div>
+    </section>
+
+    <!-- Two-Column Operations View: Stale Handovers & Immutable Audit Log -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Stale Handovers & Action Shortcuts -->
+      <section class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-headline-sm text-on-surface">Attention required</h2>
+          <a href="../admin-handovers/AdminHandovers.html" class="font-label text-label-md text-primary hover:underline">Open ledger</a>
+        </div>
+
+        <div class="p-4 rounded bg-warning-container border border-outline-variant flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-title text-title-md text-on-warning-container">Handover #HND-1019</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-warning-container font-label text-label-sm">Stale &gt; 7d</span>
+            </div>
+            <p class="font-body text-body-sm text-on-warning-container mt-1">
+              Open for 9 days without buyer completion confirmation. No auto-expiry; inspect or force-close with audit note.
+            </p>
+          </div>
+          <a href="../admin-handovers/AdminHandovers.html" class="px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface font-label text-label-md shrink-0">Inspect</a>
+        </div>
+
+        <div class="p-4 rounded bg-error-container border border-outline-variant flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-title text-title-md text-on-error-container">Report #REP-042</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-error-container font-label text-label-sm">Open</span>
+            </div>
+            <p class="font-body text-body-sm text-on-error-container mt-1">
+              &#34;Listing photo does not match item condition&#34; on Wireless Mouse. Review within 1 college business day.
+            </p>
+          </div>
+          <a href="../admin-handovers/AdminHandovers.html" class="px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface font-label text-label-md shrink-0">Resolve</a>
+        </div>
+      </section>
+
+      <!-- Immutable Audit Trail -->
+      <section class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-headline-sm text-on-surface">Recent audit events</h2>
+          <span class="font-label text-label-sm text-on-surface-variant">Append-only</span>
+        </div>
+
+        <ul class="divide-y divide-outline-variant">
+          <li class="py-3 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">LISTING_APPROVED · #LST-208</span>
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">02 Dec, 17:20</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Actor: P. Nair · &#34;Financial Accounting 6th Ed.&#34; moved Pending Approval → Approved.</p>
+          </li>
+          <li class="py-3 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">VERIFICATION_REJECTED · #VER-091</span>
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">02 Dec, 15:05</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Actor: P. Nair · Reason: &#34;ID card photo cropped around enrolment number.&#34; Private ID purged.</p>
+          </li>
+          <li class="py-3 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">HANDOVER_FORCE_COMPLETED · #HND-098</span>
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">01 Dec, 11:40</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Actor: S. Joshi · Note: &#34;Both students confirmed via campus desk after phone loss.&#34;</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="font-body text-body-sm text-on-surface-variant">ReLoop Admin Console · MET Institute of Management · All mutations are audited.</p>
+      <span class="font-mono text-body-sm text-on-surface-variant">Role: Administrator (No Trading)</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

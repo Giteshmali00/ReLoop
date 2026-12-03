@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Listings — ReLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="19e75d4c0ad7916a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EFEFFF',
+        'on-primary-tint': '#002682',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#3C1C00',
+        'secondary-tint': '#FFEDE3',
+        'on-secondary-tint': '#663500',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A73400',
+        'on-tertiary-container': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D9D9E5',
+        'surface-bright': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2E3039',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B7C4FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="../home/Home.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface leading-none">ReLoop</span>
+            <span class="font-label text-label-sm text-on-surface-variant">MET Institute of Management</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+          <a href="../home/Home.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Home</a>
+          <a href="../browse/BrowseListings.html" aria-current="page" class="px-3.5 py-2 rounded font-label text-label-lg bg-primary-tint text-on-primary-tint">Browse</a>
+          <a href="../browse/BrowseListings.html?clearance=true" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Graduation Clearance</a>
+          <a href="../student-dashboard/StudentDashboard.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Dashboard</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="../student-dashboard/StudentDashboard.html#notifications" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">3</span>
+          </span>
+        </a>
+
+        <a href="../student-dashboard/StudentDashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg">List an item</span>
+        </a>
+
+        <a href="../student-dashboard/StudentDashboard.html" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAS8pXCJIEa0XMlGalZvscaGAkmGfAwqH9X4E78wyVzFojwwCfCwGYnujqt9yqwqAk3eeA5adkfuUhLnteYYK4zrPB11FRWkMBA7hSJ_8crehJn6LW37Bh-irma2GUiP_O2q2jiQQUWPeOjzypZH8YlsVxPtiUw0Due08UZc2LjKMhEAnJj8WMFPBodprJ1p2U_9xKRNncY7aUBs9HNIA_0tuAqCmSq_Ntrrpj1ARlhPRbO4Q" alt="Asha Pawar" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="0ba25736bffebe67===../../images/avatar_asha.jpg">
+          <span class="hidden lg:inline font-label text-label-md text-on-surface">Asha P.</span>
+          <span class="material-symbols-outlined text-body-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Student">verified</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-page-margin py-8">
+    <!-- Page Title & Result Summary -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Browse campus listings</h1>
+        <p class="font-body text-body-md text-on-surface-variant mt-1">Showing 6 approved listings from verified MET students. Filters sync to URL.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <label class="flex items-center gap-2 font-label text-label-md text-on-surface-variant">
+          <span>Sort</span>
+          <select aria-label="Sort listings" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md py-2 pl-3 pr-8 focus:border-primary focus:ring-1 focus:ring-primary">
+            <option>Newest first</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Most Popular</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- Horizontal Filter Strip (Selected Layout Pattern) -->
+    <section aria-label="Search and filters" class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <!-- Search Input -->
+        <div class="md:col-span-4 relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-outline absolute left-3 pointer-events-none">search</span>
+          <input type="search" placeholder="Search books, electronics, hostel gear..." aria-label="Search campus listings" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-lg focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <!-- Category -->
+        <div class="md:col-span-2">
+          <select aria-label="Filter by category" class="w-full py-2.5 px-3 rounded bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <option>All categories</option>
+            <option>Textbooks &amp; Notes</option>
+            <option>Electronics</option>
+            <option>Hostel &amp; Dorm</option>
+            <option>Stationery</option>
+          </select>
+        </div>
+
+        <!-- Listing Type -->
+        <div class="md:col-span-2">
+          <select aria-label="Filter by listing type" class="w-full py-2.5 px-3 rounded bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <option>All types</option>
+            <option>Sell</option>
+            <option>Donate</option>
+            <option>Exchange</option>
+          </select>
+        </div>
+
+        <!-- Condition -->
+        <div class="md:col-span-2">
+          <select aria-label="Filter by condition" class="w-full py-2.5 px-3 rounded bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <option>Any condition</option>
+            <option>New</option>
+            <option>Like New</option>
+            <option>Good</option>
+            <option>Fair</option>
+          </select>
+        </div>
+
+        <!-- Clearance Toggle & Reset -->
+        <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-2">
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded bg-secondary-tint text-on-secondary-tint font-label text-label-md cursor-pointer">
+            <input type="checkbox" class="rounded text-secondary focus:ring-secondary border-outline">
+            <span>Clearance</span>
+          </label>
+          <button type="button" class="px-2.5 py-2 rounded font-label text-label-md text-on-surface-variant hover:bg-surface-container">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Listing Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
+      <!-- Listing 1 -->
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change">
+        <div class="aspect-[4/3] bg-surface-container-low overflow-hidden relative">
+          <a href="../listing-detail/ListingDetail.html" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2gcj01XXYy01m_i1adDWdni8CqTd1gSZp-cu_alIpziPGaBydRlwLQzHlUpa3cpG9kQJkj_wbtYrtCFrC5-uo4b5PI8qT7mRWBHUXj8sqqADQRxvft8gip6y_a3_RUx1xIbCEWYFXCpg_h6JzTlxAJnAYm74Gz0xJihMEIDyJA9TySE02_TnaRFMHI-AexpQw8zSv-LLCiuXYE9Z9AUyTvkSrP8Xt7vy_VSTeJGEp5Vq0L5Qb2rOUsQ" alt="Casio fx-991EX Scientific Calculator" class="w-full h-full object-cover" data-stitch-original-src="023c2b882a94fa6f===../../images/item_calculator.jpg">
+          </a>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Sell</span>
+          <button type="button" aria-label="Save Casio calculator to favorites" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+          </button>
+        </div>
+        <a href="../listing-detail/ListingDetail.html" class="p-4 flex flex-col gap-2 flex-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-title-lg text-on-surface tabular-nums">₹650</span>
+            <span class="font-label text-label-md text-on-surface-variant">Like New</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">Casio fx-991EX Scientific Calculator</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-auto pt-2 flex items-center gap-1">
+            <span>Asha P.</span>
+            <span class="material-symbols-outlined text-body-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span>· Library Foyer</span>
+          </p>
+        </a>
+      </article>
+
+      <!-- Listing 2 -->
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change">
+        <div class="aspect-[4/3] bg-surface-container-low overflow-hidden relative">
+          <a href="../listing-detail/ListingDetail.html" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv1kgQUqVnBpcloSax8tOze04GBZiIhIS53GDxBs6PwIevwp7c06G5Cvi6R6lAeqxyRsZkLVuhAcFfP_VtXUwN_7CyP9-LlYnZuZmdkdtm3WsDNI25_2xuwyqU-e_XX_KXZN8Lg5-oqF4gji2u7rkLI3feMoGNzUW7Ur2hd1swz_CgLO9zBuGZEp-uE0CVhKioJ2n3brU-MeXW9xHLHir90ie8iuc9bwr6kXg5djf9NqcO5AMfVXg" alt="MMS Sem 1 Core Textbooks" class="w-full h-full object-cover" data-stitch-original-src="2a5c975f8c26060c===../../images/item_textbooks.jpg">
+          </a>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md">Exchange</span>
+          <button type="button" aria-label="Remove MMS textbooks from favorites" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+        <a href="../listing-detail/ListingDetail.html" class="p-4 flex flex-col gap-2 flex-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-label text-label-md text-primary">Want: Sem 3 Casebooks</span>
+            <span class="font-label text-label-md text-on-surface-variant">Good</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">MMS Sem 1 Core Textbooks (3-Book Set)</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-auto pt-2 flex items-center gap-1">
+            <span>Rohan K.</span>
+            <span class="material-symbols-outlined text-body-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span>· Block B Atrium</span>
+          </p>
+        </a>
+      </article>
+
+      <!-- Listing 3 -->
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change">
+        <div class="aspect-[4/3] bg-surface-container-low overflow-hidden relative">
+          <a href="../listing-detail/ListingDetail.html" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1ijZjcAxGY4WgQ6ArqK9EdmnKJ-HN3WuuhCZjQDnvk1czqj5ib4_MimWvTGs1WvYkcjnRr-vq9azyFqpHCU8NIuPcN7yKczjpGK8DHXCB4rvATuI6y1hGfhHAw_6LAfY41IHnr9iAfV-yRWCFOuXOdxASP9JI4d7pDnJy1SaYZSiyYx1eNLKSE3jFpX40QxcmaxdBiRZaRdlxoJrLegDadAnUPfyrVdyPq4YmXOlOsS_0cQLABw4" alt="Minimalist LED Study Lamp" class="w-full h-full object-cover" data-stitch-original-src="7cb81da9ce944293===../../images/item_desk_lamp.jpg">
+          </a>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Donate</span>
+          <button type="button" aria-label="Save LED Study Lamp to favorites" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+          </button>
+        </div>
+        <a href="../listing-detail/ListingDetail.html" class="p-4 flex flex-col gap-2 flex-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-title-lg text-success tabular-nums">Free</span>
+            <span class="font-label text-label-md text-on-surface-variant">Good</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">Minimalist LED Study Lamp with USB Port</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-auto pt-2 flex items-center gap-1">
+            <span>Meera S.</span>
+            <span class="material-symbols-outlined text-body-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span>· Hostel Gate</span>
+          </p>
+        </a>
+      </article>
+
+      <!-- Listing 4 -->
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change">
+        <div class="aspect-[4/3] bg-surface-container-low overflow-hidden relative">
+          <a href="../listing-detail/ListingDetail.html" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxy9MV2qqPDwrEQRGuXNYO8C5udHch4RZ68s_d4uvT6lKB-CAQ1ny-dplrLYpXn4_74zmwwH6nMwdN2-6HQ2d0cbX1IR4LYNVJC-g-Kfyht6yJSalQx6pnRPwxB523wxbI91wpllNB1gUvGSRplQMDZ2TlykHm9xeQUFVqW-Jbj_KEMNdIDy0kbNQoiUZDo7Hkt0lerrVRtdzslKReR80r3tvTykocAGkac2UHOAJEL9eK5a8lrXiv3-qB-xve" alt="Graduating Senior Hostel Starter Bundle" class="w-full h-full object-cover" data-stitch-original-src="89ea40ba715a5029===../../images/item_clearance_bundle.jpg">
+          </a>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-secondary-tint text-on-secondary-tint font-label text-label-md">Clearance Bundle</span>
+          <button type="button" aria-label="Save Hostel Starter Bundle to favorites" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+          </button>
+        </div>
+        <a href="../listing-detail/ListingDetail.html" class="p-4 flex flex-col gap-2 flex-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-title-lg text-on-surface tabular-nums">₹1,400</span>
+            <span class="font-label text-label-md text-on-surface-variant">5 Items · Fair</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">Graduating Senior Hostel Starter Bundle</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-auto pt-2 flex items-center gap-1">
+            <span>Kabir N.</span>
+            <span class="material-symbols-outlined text-body-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span>· Main Canteen</span>
+          </p>
+        </a>
+      </article>
+
+      <!-- Listing 5 -->
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change">
+        <div class="aspect-[4/3] bg-surface-container-low overflow-hidden relative">
+          <a href="../listing-detail/ListingDetail.html" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1HKV1sn66w-3xPeRHY7E2Mex3h9-zVsW3rW78mRy8ybad1PZePjMU8drNEQt8KYCrLmgQ0nAyVnoswPA5mRZHferYrxyMZmuNcSsp-uVZX-R1TXkPI8wwbgUy6EoH9fUcMhBc0Mert6-riskKzRCaWhSeJRdXMyeP08LQpK_en0j18aFig1VsZOJG7vpbJdo8Yxcfqv7MCklUqLluroS7pKBEdiaUuVbIsdMEpuiDl9uRkpCYYMwoRg" alt="Wireless Study Headphones" class="w-full h-full object-cover" data-stitch-original-src="7dce2413f5b25c03===../../images/item_headphones.jpg">
+          </a>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Sell</span>
+          <button type="button" aria-label="Save Wireless Headphones to favorites" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+          </button>
+        </div>
+        <a href="../listing-detail/ListingDetail.html" class="p-4 flex flex-col gap-2 flex-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-title-lg text-on-surface tabular-nums">₹1,850</span>
+            <span class="font-label text-label-md text-on-surface-variant">Like New</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">Sony WH-CH520 Wireless Study Headphones</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-auto pt-2 flex items-center gap-1">
+            <span>Ananya D.</span>
+            <span class="material-symbols-outlined text-body-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span>· Auditorium Steps</span>
+          </p>
+        </a>
+      </article>
+
+      <!-- Listing 6 -->
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change">
+        <div class="aspect-[4/3] bg-surface-container-low overflow-hidden relative">
+          <a href="../listing-detail/ListingDetail.html" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv1kgQUqVnBpcloSax8tOze04GBZiIhIS53GDxBs6PwIevwp7c06G5Cvi6R6lAeqxyRsZkLVuhAcFfP_VtXUwN_7CyP9-LlYnZuZmdkdtm3WsDNI25_2xuwyqU-e_XX_KXZN8Lg5-oqF4gji2u7rkLI3feMoGNzUW7Ur2hd1swz_CgLO9zBuGZEp-uE0CVhKioJ2n3brU-MeXW9xHLHir90ie8iuc9bwr6kXg5djf9NqcO5AMfVXg" alt="Operations Research &amp; Statistics Notes" class="w-full h-full object-cover" data-stitch-original-src="2a5c975f8c26060c===../../images/item_textbooks.jpg">
+          </a>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Donate</span>
+          <button type="button" aria-label="Save Operations Research books to favorites" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+          </button>
+        </div>
+        <a href="../listing-detail/ListingDetail.html" class="p-4 flex flex-col gap-2 flex-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-title-lg text-success tabular-nums">Free</span>
+            <span class="font-label text-label-md text-on-surface-variant">Good</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">Operations Research &amp; Quantitative Notes</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-auto pt-2 flex items-center gap-1">
+            <span>Vikram J.</span>
+            <span class="material-symbols-outlined text-body-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span>· Library Foyer</span>
+          </p>
+        </a>
+      </article>
+    </div>
+
+    <!-- Pagination -->
+    <nav aria-label="Pagination" class="mt-10 flex items-center justify-between border-t border-outline-variant pt-6">
+      <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Page 1 of 3 · 6 of 18 approved items</p>
+      <div class="flex items-center gap-2">
+        <button type="button" disabled class="px-3.5 py-2 rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md cursor-not-allowed">Previous</button>
+        <button type="button" aria-current="page" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+        <button type="button" class="w-9 h-9 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:border-primary tabular-nums">2</button>
+        <button type="button" class="w-9 h-9 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:border-primary tabular-nums">3</button>
+        <button type="button" class="px-3.5 py-2 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:border-primary">Next</button>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Shared App Shell Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <p class="font-title text-title-md text-on-surface">ReLoop · MET Institute of Management</p>
+        <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Closed-loop campus reuse pilot. No online payments or shipping — all handovers happen in person on campus.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-label text-label-md text-on-surface-variant">
+        <a href="../browse/BrowseListings.html" class="hover:text-primary">Browse</a>
+        <a href="../browse/BrowseListings.html?clearance=true" class="hover:text-primary">Graduation Clearance</a>
+        <a href="../student-dashboard/StudentDashboard.html" class="hover:text-primary">Student Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "ReLoop — MET Campus Reuse Marketplace",
+  "description": "A verified, campus-only marketplace for MET Institute of Management students to buy, sell, donate, or exchange pre-owned items with admin moderation and two-party handover confirmation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Listing Moderation — ReLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="19e75d4c0ad7916a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EFEFFF',
+        'on-primary-tint': '#002682',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#3C1C00',
+        'secondary-tint': '#FFEDE3',
+        'on-secondary-tint': '#663500',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A73400',
+        'on-tertiary-container': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D9D9E5',
+        'surface-bright': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2E3039',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B7C4FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Admin App Shell Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-9 h-9 rounded bg-inverse-surface text-inverse-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface leading-none">ReLoop Admin</span>
+            <span class="font-label text-label-sm text-on-surface-variant">MET Pilot Operations</span>
+          </span>
+        </a>
+
+        <nav aria-label="Admin navigation" class="hidden md:flex items-center gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Overview</a>
+          <a href="../admin-verifications/AdminVerifications.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Verifications</a>
+          <a href="../admin-listings/AdminListings.html" aria-current="page" class="px-3.5 py-2 rounded font-label text-label-lg bg-primary-tint text-on-primary-tint">Moderation</a>
+          <a href="../admin-handovers/AdminHandovers.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Handovers &amp; Reports</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-md">Ops Admin · P. Nair</span>
+        <a href="../auth/Auth.html" class="px-3 py-1.5 rounded border border-outline-variant font-label text-label-md text-on-surface-variant hover:border-primary hover:text-primary">Sign out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-page-margin py-8 flex flex-col gap-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Listing moderation</h1>
+        <p class="font-body text-body-md text-on-surface-variant mt-1">New and edited listings remain hidden from students until approved here.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">6 Pending Approval</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Pending Listings Queue -->
+      <section class="lg:col-span-5 flex flex-col gap-3">
+        <button type="button" class="text-left p-4 rounded-md bg-surface-container-lowest border-2 border-primary flex items-start gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxy9MV2qqPDwrEQRGuXNYO8C5udHch4RZ68s_d4uvT6lKB-CAQ1ny-dplrLYpXn4_74zmwwH6nMwdN2-6HQ2d0cbX1IR4LYNVJC-g-Kfyht6yJSalQx6pnRPwxB523wxbI91wpllNB1gUvGSRplQMDZ2TlykHm9xeQUFVqW-Jbj_KEMNdIDy0kbNQoiUZDo7Hkt0lerrVRtdzslKReR80r3tvTykocAGkac2UHOAJEL9eK5a8lrXiv3-qB-xve" alt="Hostel Starter Bundle" class="w-16 h-16 rounded-sm object-cover shrink-0" data-stitch-original-src="89ea40ba715a5029===../../images/item_clearance_bundle.jpg">
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-md text-on-surface">Hostel Starter Bundle</span>
+              <span class="px-2 py-0.5 rounded-full bg-secondary-tint text-on-secondary-tint font-label text-label-sm shrink-0">Bundle</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Kabir N. · Sell ₹1,400 · 5 items</p>
+            <p class="font-mono text-body-sm text-on-surface-variant mt-1 tabular-nums">Submitted 8h ago</p>
+          </div>
+        </button>
+
+        <button type="button" class="text-left p-4 rounded-md bg-surface-container-lowest border border-outline-variant hover:border-primary flex items-start gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1HKV1sn66w-3xPeRHY7E2Mex3h9-zVsW3rW78mRy8ybad1PZePjMU8drNEQt8KYCrLmgQ0nAyVnoswPA5mRZHferYrxyMZmuNcSsp-uVZX-R1TXkPI8wwbgUy6EoH9fUcMhBc0Mert6-riskKzRCaWhSeJRdXMyeP08LQpK_en0j18aFig1VsZOJG7vpbJdo8Yxcfqv7MCklUqLluroS7pKBEdiaUuVbIsdMEpuiDl9uRkpCYYMwoRg" alt="Sony WH-CH520" class="w-16 h-16 rounded-sm object-cover shrink-0" data-stitch-original-src="7dce2413f5b25c03===../../images/item_headphones.jpg">
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-md text-on-surface">Sony WH-CH520 Headphones</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-sm shrink-0">Sell</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Ananya D. · ₹1,850 · Like New</p>
+            <p class="font-mono text-body-sm text-on-surface-variant mt-1 tabular-nums">Submitted 12h ago</p>
+          </div>
+        </button>
+      </section>
+
+      <!-- Listing Inspection & Moderation Decision -->
+      <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-outline-variant">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending Approval</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-secondary-tint text-on-secondary-tint font-label text-label-sm">Graduation Clearance · 2026</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">Graduating Senior Hostel Starter Bundle</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Seller: Kabir Nair (Verified Student) · Hostel &amp; Dorm · ₹1,400</p>
+          </div>
+        </div>
+
+        <div class="aspect-[16/9] rounded-md overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxy9MV2qqPDwrEQRGuXNYO8C5udHch4RZ68s_d4uvT6lKB-CAQ1ny-dplrLYpXn4_74zmwwH6nMwdN2-6HQ2d0cbX1IR4LYNVJC-g-Kfyht6yJSalQx6pnRPwxB523wxbI91wpllNB1gUvGSRplQMDZ2TlykHm9xeQUFVqW-Jbj_KEMNdIDy0kbNQoiUZDo7Hkt0lerrVRtdzslKReR80r3tvTykocAGkac2UHOAJEL9eK5a8lrXiv3-qB-xve" alt="Graduating Senior Hostel Starter Bundle" class="w-full h-full object-cover" data-stitch-original-src="89ea40ba715a5029===../../images/item_clearance_bundle.jpg">
+        </div>
+
+        <p class="font-body text-body-md text-on-surface-variant">
+          &#34;Everything needed for a first-year hostel room: 28L navy backpack, stainless steel electric kettle, desk organizer, and 2 unused spiral notebooks.&#34;
+        </p>
+
+        <div class="p-4 rounded bg-surface-container-low border border-outline-variant">
+          <h3 class="font-title text-title-md text-on-surface mb-2">Bundle items (5 rows)</h3>
+          <ul class="font-body text-body-sm text-on-surface-variant flex flex-col gap-1">
+            <li>• 28L Navy Campus Backpack (Qty 1 · Good)</li>
+            <li>• Stainless Steel Electric Kettle 1.5L (Qty 1 · Like New)</li>
+            <li>• Mesh Desk Organizer + 2 Spiral Notebooks (Qty 3 · New)</li>
+          </ul>
+        </div>
+
+        <form class="flex flex-col gap-4 pt-2 border-t border-outline-variant">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Moderation reason (required for Reject or Remove)</span>
+            <textarea rows="2" placeholder="10–255 characters explaining why this listing is rejected or removed..." class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+          </label>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded bg-success text-on-success font-label text-label-lg hover:opacity-95">
+              Approve &amp; Publish
+            </button>
+            <button type="button" class="px-5 py-2.5 rounded bg-error text-on-error font-label text-label-lg hover:opacity-95">
+              Reject with Reason
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="font-body text-body-sm text-on-surface-variant">ReLoop Admin Console · MET Institute of Management · All mutations are audited.</p>
+      <span class="font-mono text-body-sm text-on-surface-variant">Role: Administrator (No Trading)</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

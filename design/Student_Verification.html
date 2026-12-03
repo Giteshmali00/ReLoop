@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Verification — ReLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="19e75d4c0ad7916a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EFEFFF',
+        'on-primary-tint': '#002682',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#3C1C00',
+        'secondary-tint': '#FFEDE3',
+        'on-secondary-tint': '#663500',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A73400',
+        'on-tertiary-container': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D9D9E5',
+        'surface-bright': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2E3039',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B7C4FF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="../home/Home.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface leading-none">ReLoop</span>
+            <span class="font-label text-label-sm text-on-surface-variant">MET Institute of Management</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+          <a href="../home/Home.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Home</a>
+          <a href="../browse/BrowseListings.html" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Browse</a>
+          <a href="../browse/BrowseListings.html?clearance=true" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Graduation Clearance</a>
+          <a href="../student-dashboard/StudentDashboard.html" aria-current="page" class="px-3.5 py-2 rounded font-label text-label-lg bg-primary-tint text-on-primary-tint">Dashboard</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="../student-dashboard/StudentDashboard.html#notifications" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">3</span>
+          </span>
+        </a>
+
+        <a href="../add-listing/AddListing.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg">List an item</span>
+        </a>
+
+        <a href="../student-dashboard/StudentDashboard.html" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAS8pXCJIEa0XMlGalZvscaGAkmGfAwqH9X4E78wyVzFojwwCfCwGYnujqt9yqwqAk3eeA5adkfuUhLnteYYK4zrPB11FRWkMBA7hSJ_8crehJn6LW37Bh-irma2GUiP_O2q2jiQQUWPeOjzypZH8YlsVxPtiUw0Due08UZc2LjKMhEAnJj8WMFPBodprJ1p2U_9xKRNncY7aUBs9HNIA_0tuAqCmSq_Ntrrpj1ARlhPRbO4Q" alt="Asha Pawar" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="0ba25736bffebe67===../../images/avatar_asha.jpg">
+          <span class="hidden lg:inline font-label text-label-md text-on-surface">Asha P.</span>
+          <span class="material-symbols-outlined text-body-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Student">verified</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 md:px-page-margin py-8 flex flex-col gap-8">
+    <!-- Header -->
+    <div>
+      <a href="../student-dashboard/StudentDashboard.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-primary mb-4">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Dashboard</span>
+      </a>
+      <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Student verification</h1>
+      <p class="font-body text-body-md text-on-surface-variant mt-1 max-w-prose">
+        Submit your MET Institute of Management enrolment details and college ID card photo. Only verified students can create listings or send requests.
+      </p>
+    </div>
+
+    <!-- Current Status Banner (Showing Rejected -> Resubmit state for clarity) -->
+    <section aria-label="Verification status" class="bg-error-container border border-outline-variant rounded-md p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-on-error-container text-title-lg mt-0.5" aria-hidden="true">error</span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="font-title text-title-md text-on-error-container">Previous submission rejected</h2>
+            <!-- COMPONENT: badge-error -->
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-on-error-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Rejected</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-error-container mt-1">
+            Reason from campus reviewer: &#34;ID card photo was cropped around the enrolment number. Please upload a clear, full-frame photo of the front of your MET ID card.&#34;
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Verification Form -->
+      <form class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+        <h2 class="font-headline text-headline-sm text-on-surface">Resubmit verification evidence</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Enrolment / Roll Number</span>
+            <input type="text" value="MET-MMS-2025-0418" required minlength="4" maxlength="40" class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-body-lg focus:border-primary focus:ring-1 focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface-variant">4–40 characters (letters, digits, hyphen, or slash).</span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Course / Programme</span>
+            <input type="text" value="MMS — Finance" required minlength="2" maxlength="100" class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg focus:border-primary focus:ring-1 focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface-variant">2–100 characters.</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Year of Study</span>
+            <select class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="1">Year 1</option>
+              <option value="2" selected>Year 2</option>
+              <option value="3">Year 3</option>
+              <option value="4">Year 4</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Expected Graduation Year</span>
+            <select class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-body-lg tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+            </select>
+            <span class="font-body text-body-sm text-on-surface-variant">Required to flag Graduation Clearance bundles.</span>
+          </label>
+        </div>
+
+        <!-- Private ID Upload -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface">College ID Card Photo (Private)</span>
+          <label class="border-2 border-dashed border-outline-variant rounded-md p-6 bg-surface-container-low hover:border-primary transition-colors duration-state-change cursor-pointer flex flex-col items-center text-center gap-2">
+            <span class="w-11 h-11 rounded-full bg-primary-tint text-on-primary-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload_file</span>
+            </span>
+            <span class="font-label text-label-lg text-on-surface">Click to upload ID card image</span>
+            <span class="font-body text-body-sm text-on-surface-variant">JPEG, PNG, or WebP · Max 3 MB · Up to 4000×4000 px</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+          </label>
+        </div>
+
+        <!-- Consent -->
+        <label class="flex items-start gap-3 p-3.5 rounded bg-surface-container-low border border-outline-variant cursor-pointer">
+          <input type="checkbox" required checked class="mt-0.5 rounded text-primary focus:ring-primary border-outline">
+          <span class="font-body text-body-sm text-on-surface-variant">
+            I confirm this is my valid MET Institute of Management student ID and consent to an authorised campus administrator reviewing it solely to verify eligibility.
+          </span>
+        </label>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Submit for Verification</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Privacy & Lifecycle Sidebar -->
+      <aside class="lg:col-span-4 flex flex-col gap-5">
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">lock</span>
+            <h2 class="font-title text-title-md text-on-surface">ID Privacy Guarantee</h2>
+          </div>
+          <ul class="flex flex-col gap-2.5 font-body text-body-sm text-on-surface-variant">
+            <li>• Your ID image is stored in private storage and never exposed on public URLs or profiles.</li>
+            <li>• Only authorised campus administrators can view it during review.</li>
+            <li>• Once approved or rejected, the ID image is purged per the college retention policy.</li>
+          </ul>
+        </section>
+
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h2 class="font-title text-title-md text-on-surface">Verification Timeline</h2>
+          <ol class="flex flex-col gap-2.5 font-body text-body-sm text-on-surface-variant">
+            <li class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-error shrink-0"></span>
+              <span><strong>29 Nov:</strong> Initial submission rejected</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-outline-variant shrink-0"></span>
+              <span><strong>Next:</strong> Admin review within 2 college business days</span>
+            </li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Shared App Shell Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <p class="font-title text-title-md text-on-surface">ReLoop · MET Institute of Management</p>
+        <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Closed-loop campus reuse pilot. No online payments or shipping — all handovers happen in person on campus.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-label text-label-md text-on-surface-variant">
+        <a href="../browse/BrowseListings.html" class="hover:text-primary">Browse</a>
+        <a href="../browse/BrowseListings.html?clearance=true" class="hover:text-primary">Graduation Clearance</a>
+        <a href="../student-dashboard/StudentDashboard.html" class="hover:text-primary">Student Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

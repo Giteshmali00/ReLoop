@@ -1,3 +1,4 @@
+import path from 'node:path';
 import mongoose, { type ClientSession } from 'mongoose';
 import { env } from './env.ts';
 import { logger } from './logger.ts';
@@ -22,7 +23,12 @@ export async function connectDatabase(): Promise<typeof mongoose> {
     let uri = env.mongodbUri;
     if (!uri && env.useInMemoryMongo) {
       const { MongoMemoryReplSet } = await import('mongodb-memory-server');
+      const downloadDir = path.resolve(
+        process.cwd(),
+        'node_modules/.cache/mongodb-memory-server'
+      );
       const replSet = await MongoMemoryReplSet.create({
+        binary: { version: '6.0.19', downloadDir },
         replSet: { count: 1, storageEngine: 'wiredTiger' },
       });
       memoryReplSet = replSet;

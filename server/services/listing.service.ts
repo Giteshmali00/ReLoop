@@ -351,6 +351,14 @@ export const listingService = {
       throw AppError.notFound('Listing not found.');
     }
 
+    if (listing.status === 'approved' && !isOwner && !isAdmin) {
+      await ListingModel.updateOne(
+        { tenantId: ctx.tenantId, id: listing.id, status: 'approved' },
+        { $inc: { viewsCount: 1 } }
+      );
+      listing.viewsCount += 1;
+    }
+
     const [cat, favDoc, myRequestDoc, incomingReqDocs, activeHandoverDoc, sellerSummary] =
       await Promise.all([
         CategoryModel.findOne({ tenantId: ctx.tenantId, id: listing.categoryId }).lean(),

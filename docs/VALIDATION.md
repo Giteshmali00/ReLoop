@@ -1,0 +1,46 @@
+# Input Validation Rules — ReLoop
+
+All untrusted inputs are validated server-side via Zod schemas and domain validators (`server/validators/`) before reaching services.
+
+- **Name**: Trimmed string, 2–100 chars.
+- **Email**: Trimmed, lowercased, valid email format, <= 190 chars, unique per tenant.
+- **Password**: 8–72 UTF-8 bytes, >= 1 ASCII letter and >= 1 digit, must differ from email (case-insensitive).
+- **Phone**: Optional; strips spaces/dashes and optional leading `+91` or `0` (when 11 digits); must match `^[6-9]\d{9}$`; normalized to `+91 XXXXX XXXXX`.
+- **Verification Details**:
+  - `enrolmentNumber`: Trimmed, `^[A-Za-z0-9/-]{4,40}$`.
+  - `course`: Trimmed, 2–100 chars.
+  - `yearOfStudy`: Integer 1–6.
+  - `graduationYear`: Integer between current year (`2026`) and `currentYear + 6` (`2032`).
+  - `consentAccepted`: Must be boolean `true`.
+  - `idImage`: Valid JPEG/PNG/WebP image data URL or allowed binary, <= 3 MB decoded, max 4000x4000 px, inspected by magic bytes & re-encoded.
+- **Listing & Bundle**:
+  - `title`: Trimmed, 5–120 chars.
+  - `description`: Trimmed, 20–2000 chars, plain text.
+  - `categoryId`: Must exist in `categories` for the tenant and have `active === true`.
+  - `listingType`: Enum `'sell' | 'donate' | 'exchange'`.
+  - `condition`: Enum `'New' | 'Like New' | 'Good' | 'Fair'`.
+  - `pickupArea`: Trimmed, 2–120 chars.
+  - `price`: Required for `sell` (`> 0` and `<= 99999.99`, rounded to 2 decimals); forbidden/ignored for `donate` and `exchange`.
+  - `originalPrice`: Optional for `sell`; if provided must be `>= price` and `<= 999999.99`.
+  - `exchangeWanted`: Required for `exchange` (5–255 chars); ignored for `sell`/`donate`.
+  - `images`: Array of 1–5 valid JPEG/PNG/WebP images (each <= 2 MB, <= 4000x4000 px; request <= 12 MB) or allow-listed asset URLs; first image is cover.
+  - `isBundle`: Boolean; if `true`, `bundleItems` must have 2–20 rows (`name` 2–120 chars, `quantity` int 1–99, valid `condition`, optional `notes` <= 255 chars).
+- **Requests**:
+  - `message`: Trimmed, 10–500 chars.
+  - `offerPrice`: Optional on `sell` (`> 0` and `<= listing.price`, 2 decimals); defaults to `listing.price`.
+  - `exchangeOffer`: Required on `exchange` (3–255 chars).
+- **Handover Plan & Cancel**:
+  - `location`: Trimmed, 3–150 chars.
+  - `scheduledAt`: Valid ISO date at least 15 minutes in the future and at most 30 days ahead.
+  - `note`: Optional trimmed <= 255 chars.
+  - `cancel/fail reason`: Required trimmed 5–255 chars; `outcome` enum `'cancelled' | 'failed'`.
+- **Reviews & Reports**:
+  - `rating`: Integer 1–5.
+  - `comment`: Optional trimmed <= 500 chars.
+  - `report reason`: Required trimmed 3–100 chars; optional `detail` <= 500 chars.
+- **Admin Reasons & Categories**:
+  - Mandatory admin reason/note (verification reject, listing reject/remove, student block/unblock, handover force-action, report resolve, review hide): trimmed 10–255 chars.
+  - Optional reason (student listing withdraw / request decline / verification approve note): trimmed <= 255 chars.
+  - Category `name`: Trimmed 2–100 chars, unique per tenant ignoring case.
+- **Browse Query**:
+  - `page`: Integer >= 1 (default 1); `pageSize`: Integer 1–24 (default 8); `minPrice`/`maxPrice`: non-negative finite numbers (`minPrice <= maxPrice`); `sort`: `'newest' | 'price_asc' | 'price_desc' | 'popular'`.

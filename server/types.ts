@@ -30,6 +30,19 @@ export type HandoverStatus =
 
 export type ReportStatus = 'open' | 'dismissed' | 'action_taken';
 
+export interface TenantConfig {
+  handoverWindowMinMinutes: number;
+  handoverWindowMaxDays: number;
+  maxPhotosPerListing: number;
+}
+
+export interface TenantContext {
+  tenantId: string;
+  collegeName: string;
+  requestId: string;
+  config: TenantConfig;
+}
+
 export interface User {
   id: string;
   tenantId: string;
@@ -61,19 +74,22 @@ export interface VerificationSubmission {
   yearOfStudy: number;
   graduationYear: number;
   consentAccepted: boolean;
-  privateImageDataUrl?: string;
+  privateImageKey?: string;
+  privateImageMime?: string;
   status: 'pending' | 'approved' | 'rejected';
   rejectionReason?: string;
   adminNote?: string;
   decidedBy?: string;
   decidedAt?: string;
   submittedAt: string;
+  purgedAt?: string;
 }
 
 export interface Category {
   id: string;
   tenantId: string;
   name: string;
+  normalizedName?: string;
   active: boolean;
   createdAt: string;
 }
@@ -223,6 +239,7 @@ export interface AuditEvent {
   entityId: string;
   summary: string;
   reason?: string;
+  correlationId?: string;
   createdAt: string;
 }
 
@@ -235,17 +252,16 @@ export interface SessionRecord {
   expiresAt: string;
 }
 
-export interface ReLoopDatabase {
-  users: User[];
-  verifications: VerificationSubmission[];
-  categories: Category[];
-  listings: Listing[];
-  requests: ListingRequest[];
-  handovers: Handover[];
-  reviews: Review[];
-  favorites: Favorite[];
-  reports: Report[];
-  notifications: Notification[];
-  auditEvents: AuditEvent[];
-  sessions: SessionRecord[];
+export interface OutboxJob {
+  id: string;
+  tenantId: string;
+  jobType: 'purge_verification_image' | 'cleanup_orphan_media';
+  payload: Record<string, string>;
+  status: 'pending' | 'processing' | 'completed' | 'dead_letter';
+  attempts: number;
+  maxAttempts: number;
+  nextAttemptAt: string;
+  lastError?: string;
+  createdAt: string;
+  updatedAt: string;
 }

@@ -1,20 +1,22 @@
-import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
+import express from 'express';
 import { createServer as createViteServer } from 'vite';
-import { createApiRouter } from './server/routes.ts';
-
-const PORT = Number(process.env.PORT || 3000);
-const isProduction = process.env.NODE_ENV === 'production';
+import { createApp } from './server/app.ts';
+import { connectDatabase, disconnectDatabase } from './server/config/database.ts';
+import { env } from './server/config/env.ts';
+import { logger } from './server/config/logger.ts';
+import { seedDemoDatabaseIfEmpty } from './server/config/seed.ts';
+import { startOutboxWorker, stopOutboxWorker } from './server/jobs/outboxWorker.ts';
 
 async function startServer() {
-  const app = express();
-  app.disable('x-powered-by');
-  app.use(express.json({ limit: '14mb' }));
+  await connectDatabase();
+  await seedDemoDatabaseIfEmpty();
+  startOutboxWorker();
 
-  app.use('/api/v1', createApiRouter());
+  const app = createApp();
 
-  if (!isProduction) {
+  if (!env.isProduction) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -33,9 +35,28 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`ReLoop server listening on http://localhost:${PORT}`);
+  const server = app.listen(env.port, '0.0.0.0', () => {
+    logger.info('server.listening', {
+      url: `http://localhost:${env.port}`,
+      env: env.nodeEnv,
+      tenant: env.defaultTenantId,
+    });
   });
+
+  const shutdown = async () => {
+    stopOutboxWorker();
+    server.close(async () => {
+      await disconnectDatabase();
+      process.exit(0);
+    });
+  };
+  process.on('SIGINT', () => void shutdown());
+  process.on('SIGTERM', () => void shutdown());
 }
 
-startServer();
+startServer().catch((err) => {
+  logger.error('server.startup_failed', {
+    errMessage: err instanceof Error ? err.message : String(err),
+  });
+  process.exit(1);
+});

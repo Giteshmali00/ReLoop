@@ -25,14 +25,40 @@ export class ApiError extends Error {
   }
 }
 
+function getCookieValue(name: string): string {
+  if (typeof document === 'undefined' || !document.cookie) return '';
+  const parts = document.cookie.split(';');
+  for (const part of parts) {
+    const idx = part.indexOf('=');
+    if (idx > -1 && part.slice(0, idx).trim() === name) {
+      try {
+        return decodeURIComponent(part.slice(idx + 1).trim());
+      } catch {
+        return part.slice(idx + 1).trim();
+      }
+    }
+  }
+  return '';
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const method = (init.method || 'GET').toUpperCase();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...((init.headers as Record<string, string>) || {}),
+  };
+
+  if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
+    const csrf = getCookieValue('reloop_csrf');
+    if (csrf) {
+      headers['X-CSRF-Token'] = csrf;
+    }
+  }
+
   const res = await fetch(`/api/v1${path}`, {
     ...init,
     credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init.headers || {}),
-    },
+    headers,
   });
   const text = await res.text();
   let json: Record<string, unknown> = {};
@@ -44,7 +70,12 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     }
   }
   if (!res.ok) {
-    const msg = typeof json.error === 'string' ? json.error : `Request failed (${res.status})`;
+    const msg =
+      typeof json.message === 'string'
+        ? json.message
+        : typeof json.error === 'string'
+        ? json.error
+        : `Request failed (${res.status})`;
     throw new ApiError(res.status, msg, json);
   }
   return json as T;

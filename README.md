@@ -1,20 +1,62 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# ReLoop — Campus Reuse Marketplace
 
-# Run and deploy your AI Studio app
+A verified, campus-only MERN marketplace for MET Institute of Management students to buy, sell, donate, or exchange pre-owned items (and 2–20 item Graduation Clearance bundles) with admin moderation and accountable two-party campus handovers.
 
-This contains everything you need to run your app locally.
+## Tech Stack
+- **Frontend**: React 19, Vite, TypeScript, Tailwind CSS
+- **Backend**: Node.js, Express.js (Modular Monolith), Zod, Helmet, Sharp
+- **Database**: MongoDB (Mongoose, Replica-Set ACID Transactions, Compound Tenant-First Indexes, TTL Sessions, Transactional Outbox)
+- **Testing**: Vitest, Supertest, `mongodb-memory-server`
 
-View your app in AI Studio: https://ai.studio/apps/3ee8c923-7926-47e0-9c77-c236447b1cdf
+## Requirements
+- Node.js 20+ and npm
+- MongoDB Replica Set (`MONGODB_URI`) for production/staging, or `USE_IN_MEMORY_MONGO="true"` for local development/testing
 
-## Run Locally
+## Environment Setup
+1. Copy `.env.example` to `.env.local` (never commit `.env` or `.env.local`).
+2. Configure `MONGODB_URI` (or leave empty with `USE_IN_MEMORY_MONGO="true"` in dev/test).
+3. In production, set `NODE_ENV="production"`, a 32+ char `SESSION_SECRET`, `MONGODB_URI`, `ENABLE_DEMO_AUTH="false"`, and `SEED_DEMO_DATA="false"`.
 
-**Prerequisites:**  Node.js
+## Running Locally
+```bash
+npm install
+npm run dev
+```
+The Express API (`/api/v1`) and Vite frontend run together on `http://localhost:3000`.
 
+## Testing & Verification
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Documentation & Architecture
+Persistent architecture, requirements, API contract, database schema, security, validation, and decision logs live in [`docs/`](docs/CONTEXT.md):
+- [`docs/CONTEXT.md`](docs/CONTEXT.md)
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md)
+- [`docs/DATABASE.md`](docs/DATABASE.md)
+- [`docs/BUSINESS_RULES.md`](docs/BUSINESS_RULES.md)
+- [`docs/SECURITY.md`](docs/SECURITY.md)
+- [`docs/DECISIONS.md`](docs/DECISIONS.md)
+- [`docs/TODO.md`](docs/TODO.md)
+
+## Project Structure
+```text
+server.ts                 # Runtime entrypoint (DB, seed, outbox worker, Express + Vite/static)
+server/
+  config/                 # env, database (replica-set transactions), logger, dev seed
+  constants/              # pilot media URLs
+  controllers/            # HTTP request/response handlers
+  integrations/           # StorageAdapter (private ID evidence vs public listing media)
+  jobs/                   # Transactional Outbox worker (ID purge & cleanup)
+  middlewares/            # requestContext, tenantResolver, auth, csrf, rateLimiter, security, validate, errorHandler
+  models/                 # Mongoose schemas & compound/partial/TTL indexes
+  repositories/           # Tenant-scoped query helpers & serialization
+  services/               # Domain services & ACID transaction boundaries
+  validators/             # Zod schemas & domain validation rules
+  tests/                  # Unit & integration/concurrency test suites
+src/                      # React frontend & service facade (src/services/api.ts)
+docs/                     # Persistent AI context & engineering documentation
+```

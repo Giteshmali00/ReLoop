@@ -1,0 +1,33 @@
+# Project Context — ReLoop
+
+- **Project Name**: ReLoop (MET Campus Reuse Marketplace)
+- **Purpose**: Verified, campus-only marketplace enabling eligible students at a configured pilot college to buy, sell, donate, or exchange pre-owned items (and 2–20 item Graduation Clearance bundles) through admin-moderated listings and accountable two-party in-person handovers.
+- **Target Users**:
+  - Guest / Public Visitor (read-only browse of approved listings & safe public profiles)
+  - Student (`not_submitted`, `pending`, `verified`, `rejected` verification states; `active` / `blocked` account states)
+  - College Administrator (verification review, listing moderation, student block/unblock, report resolution, handover ledger & force-actions, review moderation, category management)
+- **Core Modules**:
+  - Tenant Resolution & Session/CSRF Auth + Profile Management
+  - Student Identity Verification & Private ID Evidence Lifecycle
+  - Categories, Listings, Graduation Clearance & 2–20 Item Bundles
+  - Discovery (Search, Filters, Sort, Pagination)
+  - Buyer Requests & Exactly-One-Buyer Atomic Acceptance
+  - Campus Handover Coordination, Two-Party Completion, Cancel/Failure & Admin Force-Actions
+  - Post-Completion Reviews, Favorites, Listing Reports & In-App Notifications
+  - Student Dashboard, Admin Operations Console & Append-Only Audit Log
+  - Transactional Outbox Worker (ID-image purge & orphan cleanup)
+- **Technology Stack**: MERN — MongoDB (Replica Set), Express.js, React 19 + Vite + Tailwind CSS, Node.js (TypeScript)
+- **Backend Architecture**: Modular monolith (`server/`) organized into `config -> routes -> middlewares -> validators -> controllers -> services -> repositories -> models` plus `jobs` (Outbox worker) and `integrations` (Storage adapter). Served alongside Vite/static frontend via `server.ts`.
+- **Database**: MongoDB shared database / shared collections with immutable `tenantId` on all tenant-owned documents, compound tenant-first indexes, TTL session store, and multi-document replica-set transactions.
+- **Authentication Strategy**: Opaque server-managed session ID stored in `HttpOnly`, `SameSite=Lax`, `Secure` (production) cookie (`reloop_sid`), backed by MongoDB TTL sessions, scrypt password hashing, login throttling, and session rotation on login/password change.
+- **Authorization Strategy**: Deny-by-default server-side RBAC + tenant match (`session.tenantId === requestTenantId`) + live account status check (`active`) + verified-student gate + object-level ownership/participant checks. Admins do not trade as students.
+- **Important Integrations**: None required at runtime in MVP (no payments, shipping, email/SMS/OTP, maps/GPS, or external KYC). Local/pluggable StorageAdapter separates private ID evidence from public listing media.
+- **Current Implementation Status**: Prototype JSON-backed monolith (`server/routes.ts`, `server/store.ts`) exists; transitioning to production modular MERN backend.
+- **Current Development Phase**: Phase 3 (Backend architecture, MongoDB persistence, security hardening, modular services, tests).
+- **Important Constraints**:
+  - Single configurable college tenant in MVP (`met-iom`, `MET Institute of Management`).
+  - No payments, shipping, repairs, or real-time chat.
+  - ID card evidence is private (admin-only, `Cache-Control: no-store`) and purged after decision.
+  - One accepted buyer per listing and two-party handover confirmation require atomic concurrency safety.
+  - Demo login (`demo-login`) and demo seed data must be strictly gated off in production.
+  - Asia/Kolkata timezone display in UI; UTC timestamps persisted in DB.

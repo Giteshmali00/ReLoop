@@ -37,7 +37,10 @@ export const env = {
   defaultTenantId: process.env.DEFAULT_TENANT_ID?.trim() || 'met-iom',
   defaultCollegeName: process.env.DEFAULT_COLLEGE_NAME?.trim() || 'MET Institute of Management',
   allowedTenantHosts: parseList(process.env.ALLOWED_TENANT_HOSTS, ['localhost', '127.0.0.1']),
-  corsOrigins: parseList(process.env.CORS_ORIGINS, ['http://localhost:3000', 'http://127.0.0.1:3000']),
+  corsOrigins: parseList(
+    process.env.CORS_ORIGINS,
+    ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:5173', 'http://127.0.0.1:5173']
+  ),
   sessionSecret,
   sessionTtlMs: Math.max(1, Number(process.env.SESSION_TTL_HOURS || 12)) * 60 * 60 * 1000,
   storageRoot: process.env.STORAGE_ROOT?.trim() || './storage',

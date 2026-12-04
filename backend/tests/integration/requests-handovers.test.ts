@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { AuditEventModel, HandoverModel, ListingModel, RequestModel } from '../../models/index.ts';
+import { AuditEventModel, HandoverModel, ListingModel, RequestModel } from '../../src/models/index.ts';
 import {
   clearTestDb,
   createTinyPngDataUrl,

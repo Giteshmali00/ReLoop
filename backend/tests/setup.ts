@@ -3,13 +3,13 @@ import path from 'node:path';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import sharp from 'sharp';
-import { createApp } from '../app.ts';
-import { connectDatabase, disconnectDatabase } from '../config/database.ts';
-import { env } from '../config/env.ts';
-import { ensureDefaultTenant } from '../config/seed.ts';
-import { CategoryModel, UserModel } from '../models/index.ts';
-import { resetLoginThrottleForTests } from '../services/auth.service.ts';
-import { hashPassword } from '../utils/crypto.ts';
+import { createApp } from '../src/app.ts';
+import { connectDatabase, disconnectDatabase } from '../src/config/database.ts';
+import { env } from '../src/config/env.ts';
+import { ensureDefaultTenant } from '../src/config/seed.ts';
+import { CategoryModel, UserModel } from '../src/models/index.ts';
+import { resetLoginThrottleForTests } from '../src/services/auth.service.ts';
+import { hashPassword } from '../src/utils/crypto.ts';
 
 export const testApp = createApp();
 

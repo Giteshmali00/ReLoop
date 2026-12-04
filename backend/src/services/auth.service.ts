@@ -262,7 +262,7 @@ export const authService = {
     const updated = await UserModel.findOneAndUpdate(
       { tenantId: ctx.tenantId, id: user.id },
       { $set: updateFields },
-      { new: true }
+      { returnDocument: 'after' }
     ).lean();
 
     if (!updated) {

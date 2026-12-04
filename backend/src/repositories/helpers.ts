@@ -24,8 +24,17 @@ import {
   type UserDoc,
   type VerificationDoc,
 } from '../models/index.ts';
-import type { PublicSellerSummary } from '../../src/types.ts';
-import type { AuditEvent, Handover, Listing, ListingRequest, Notification, Report, Review, User } from '../types.ts';
+import type {
+  AuditEvent,
+  Handover,
+  Listing,
+  ListingRequest,
+  Notification,
+  PublicSellerSummary,
+  Report,
+  Review,
+  User,
+} from '../types.ts';
 import { newId } from '../utils/crypto.ts';
 import { isSafeInternalRoute } from '../validation.ts';
 

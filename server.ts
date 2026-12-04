@@ -2,14 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
-import { createApp } from './server/app.ts';
-import { connectDatabase, disconnectDatabase } from './server/config/database.ts';
-import { env } from './server/config/env.ts';
-import { logger } from './server/config/logger.ts';
-import { seedDemoDatabaseIfEmpty } from './server/config/seed.ts';
-import { startOutboxWorker, stopOutboxWorker } from './server/jobs/outboxWorker.ts';
+import { createApp } from './backend/src/app.ts';
+import { connectDatabase, disconnectDatabase } from './backend/src/config/database.ts';
+import { env } from './backend/src/config/env.ts';
+import { logger } from './backend/src/config/logger.ts';
+import { seedDemoDatabaseIfEmpty } from './backend/src/config/seed.ts';
+import { startOutboxWorker, stopOutboxWorker } from './backend/src/jobs/outboxWorker.ts';
 
-async function startServer() {
+async function startDevOrProdFullstackServer() {
   await connectDatabase();
   await seedDemoDatabaseIfEmpty();
   startOutboxWorker();
@@ -54,7 +54,7 @@ async function startServer() {
   process.on('SIGTERM', () => void shutdown());
 }
 
-startServer().catch((err) => {
+startDevOrProdFullstackServer().catch((err) => {
   logger.error('server.startup_failed', {
     errMessage: err instanceof Error ? err.message : String(err),
   });

@@ -118,7 +118,7 @@ export const verificationService = {
               graduationYear,
             },
           },
-          { new: true, session }
+          { returnDocument: 'after', session }
         ).lean();
 
         if (!targetUser) {

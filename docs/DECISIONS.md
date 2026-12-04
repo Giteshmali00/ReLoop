@@ -1,10 +1,10 @@
 # Architecture Decision Log — ReLoop
 
 ## DEC-001
-- **Decision**: Adapt the existing root `server/` + `server.ts` entrypoint into the modular layered backend (`server/config`, `models`, `repositories`, `services`, `controllers`, `routes`, `middlewares`, `validators`, `jobs`, `integrations`, `utils`) rather than creating a separate `backend/` folder.
-- **Why**: Existing `package.json` (`npm run dev` -> `tsx server.ts`) and Vite middleware integration already live at root; Master Prompt §18 specifies adapting to existing structure when present.
-- **Alternatives considered**: Creating a separate `backend/` package with proxied Vite dev server.
-- **Impact**: Single-command dev/build (`npm run dev` / `npm run build`), zero friction with existing frontend and deployment config.
+- **Decision**: Organize the production backend inside a dedicated `backend/` folder (`backend/src/*`, `backend/tests/*`, `backend/package.json`) while keeping root `server.ts` as a thin full-stack runner for Vite + `backend/src/app.ts`.
+- **Why**: Follows the Master Prompt §18 dedicated `backend/` layout cleanly with zero imports from frontend `src/`, while preserving single-command `npm run dev` at root.
+- **Alternatives considered**: Keeping backend code directly inside root `server/`.
+- **Impact**: Clean separation of backend and frontend; `backend/` can be run, linted, and tested independently or via root scripts.
 - **Date**: 2026-12-04
 
 ## DEC-002

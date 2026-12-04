@@ -311,7 +311,7 @@ export const handoverService = {
       const listing = await ListingModel.findOneAndUpdate(
         { tenantId: ctx.tenantId, id: handover.listingId, status: 'reserved' },
         { $set: { status: 'approved', updatedAt: now } },
-        { new: true, session }
+        { returnDocument: 'after', session }
       );
 
       if (listing) {

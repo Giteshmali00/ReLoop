@@ -3,7 +3,7 @@
 Derived from `public/assets/aistudio/ReLoop_Production_Grade_SaaS_Architecture_0e9c4fb1.pdf` (Architecture v1.0).
 
 ## Architectural Style
-- **Application Shape**: React SPA + Express.js Modular Monolith (`server/` + `server.ts`) + In-process/Standalone Outbox Maintenance Worker.
+- **Application Shape**: React SPA (`src/`) + Express.js Modular Monolith (`backend/src/`) + In-process/Standalone Outbox Maintenance Worker (`backend/src/jobs/outboxWorker.ts`). Root `server.ts` optionally mounts Vite middleware alongside `backend/src/app.ts` for single-command local dev.
 - **Tenancy Model**: Shared database / shared collections. Every tenant-owned document carries an immutable `tenantId` (`met-iom` for MVP pilot). `TenantContext` is resolved server-side from the request `Host` header against a `tenants` registry/allow-list; client-supplied `tenantId` is never trusted.
 
 ## Request & Data Flow

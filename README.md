@@ -44,19 +44,24 @@ Persistent architecture, requirements, API contract, database schema, security, 
 
 ## Project Structure
 ```text
-server.ts                 # Runtime entrypoint (DB, seed, outbox worker, Express + Vite/static)
-server/
-  config/                 # env, database (replica-set transactions), logger, dev seed
-  constants/              # pilot media URLs
-  controllers/            # HTTP request/response handlers
-  integrations/           # StorageAdapter (private ID evidence vs public listing media)
-  jobs/                   # Transactional Outbox worker (ID purge & cleanup)
-  middlewares/            # requestContext, tenantResolver, auth, csrf, rateLimiter, security, validate, errorHandler
-  models/                 # Mongoose schemas & compound/partial/TTL indexes
-  repositories/           # Tenant-scoped query helpers & serialization
-  services/               # Domain services & ACID transaction boundaries
-  validators/             # Zod schemas & domain validation rules
+backend/
+  src/
+    config/               # env, database (replica-set transactions), logger, dev seed
+    constants/            # pilot media URLs
+    controllers/          # HTTP request/response handlers
+    integrations/         # StorageAdapter (private ID evidence vs public listing media)
+    jobs/                 # Transactional Outbox worker (ID purge & cleanup)
+    middlewares/          # requestContext, tenantResolver, auth, csrf, rateLimiter, security, validate, errorHandler
+    models/               # Mongoose schemas & compound/partial/TTL indexes
+    repositories/         # Tenant-scoped query helpers & serialization
+    services/             # Domain business logic & ACID transaction boundaries
+    validators/           # Zod schemas & domain validation rules
+    utils/                # appError, asyncHandler, crypto, imageProcessor (sharp)
+    app.ts                # Express app assembly
+    routes.ts             # /api/v1 router
+    server.ts             # Standalone backend entrypoint
   tests/                  # Unit & integration/concurrency test suites
+server.ts                 # Root full-stack dev/prod runner (mounts Vite + backend/src/app.ts)
 src/                      # React frontend & service facade (src/services/api.ts)
 docs/                     # Persistent AI context & engineering documentation
 ```

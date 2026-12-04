@@ -199,7 +199,7 @@ export const requestService = {
             status: 'approved',
           },
           { $set: { status: 'reserved', updatedAt: now } },
-          { new: true, session }
+          { returnDocument: 'after', session }
         );
         if (!reservedListing) {
           throw AppError.conflict(
@@ -211,7 +211,7 @@ export const requestService = {
         const acceptedWinner = await RequestModel.findOneAndUpdate(
           { tenantId: ctx.tenantId, id: winner.id, status: 'pending' },
           { $set: { status: 'accepted', updatedAt: now } },
-          { new: true, session }
+          { returnDocument: 'after', session }
         );
         if (!acceptedWinner) {
           throw AppError.conflict(

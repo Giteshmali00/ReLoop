@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { NotificationModel } from '../../models/index.ts';
+import { NotificationModel } from '../../src/models/index.ts';
 import {
   clearTestDb,
   createTinyPngDataUrl,

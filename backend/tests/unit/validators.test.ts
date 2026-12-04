@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { sanitizeNoSqlKeys } from '../../middlewares/validate.ts';
-import { inspectAndReencodeDataUrl } from '../../utils/imageProcessor.ts';
+import { sanitizeNoSqlKeys } from '../../src/middlewares/validate.ts';
+import { inspectAndReencodeDataUrl } from '../../src/utils/imageProcessor.ts';
 import {
   isSafeInternalRoute,
   normalizePhone,
   validateAdminReason,
   validatePassword,
-} from '../../validators/schemas.ts';
+} from '../../src/validators/schemas.ts';
 
 describe('Validators & Security Helpers', () => {
   it('normalizes Indian mobile numbers and rejects invalid ones', () => {

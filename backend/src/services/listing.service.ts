@@ -549,7 +549,7 @@ export const listingService = {
             },
             $unset: { moderationReason: 1 },
           },
-          { new: true, session }
+          { returnDocument: 'after', session }
         ).lean();
         if (!doc) {
           throw AppError.conflict('This listing cannot be edited in its current state.');

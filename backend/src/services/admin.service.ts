@@ -568,7 +568,7 @@ export const adminService = {
           const reopenedListing = await ListingModel.findOneAndUpdate(
             { tenantId: ctx.tenantId, id: h.listingId, status: 'reserved' },
             { $set: { status: 'approved', updatedAt: now } },
-            { new: true, session }
+            { returnDocument: 'after', session }
           );
           if (reopenedListing) {
             await createNotificationRecord(

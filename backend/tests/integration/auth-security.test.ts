@@ -195,7 +195,7 @@ describe('Auth, CSRF, RBAC & Verification Security', () => {
     expect(decideRes.body.status).toBe('approved');
 
     // Run outbox worker purge and verify image is gone
-    const { processDueOutboxJobs } = await import('../../jobs/outboxWorker.ts');
+    const { processDueOutboxJobs } = await import('../../src/jobs/outboxWorker.ts');
     const processed = await processDueOutboxJobs();
     expect(processed).toBe(1);
 

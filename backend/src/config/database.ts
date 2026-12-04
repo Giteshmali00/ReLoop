@@ -23,10 +23,10 @@ export async function connectDatabase(): Promise<typeof mongoose> {
     let uri = env.mongodbUri;
     if (!uri && env.useInMemoryMongo) {
       const { MongoMemoryReplSet } = await import('mongodb-memory-server');
-      const downloadDir = path.resolve(
-        process.cwd(),
-        'node_modules/.cache/mongodb-memory-server'
-      );
+      const fs = await import('node:fs');
+      const localCache = path.resolve(process.cwd(), 'node_modules/.cache/mongodb-memory-server');
+      const parentCache = path.resolve(process.cwd(), '../node_modules/.cache/mongodb-memory-server');
+      const downloadDir = fs.existsSync(localCache) || !fs.existsSync(parentCache) ? localCache : parentCache;
       const replSet = await MongoMemoryReplSet.create({
         binary: { version: '6.0.19', downloadDir },
         replSet: { count: 1, storageEngine: 'wiredTiger' },
@@ -41,7 +41,6 @@ export async function connectDatabase(): Promise<typeof mongoose> {
     }
 
     mongoose.set('strictQuery', true);
-    mongoose.set('sanitizeFilter', true);
 
     await mongoose.connect(uri, {
       maxPoolSize: 20,

@@ -16,7 +16,7 @@ export async function processDueOutboxJobs(limit = 20): Promise<number> {
       const job = await OutboxJobModel.findOneAndUpdate(
         { status: 'pending', nextAttemptAt: { $lte: now } },
         { $set: { status: 'processing', updatedAt: new Date() } },
-        { sort: { nextAttemptAt: 1 }, new: true }
+        { sort: { nextAttemptAt: 1 }, returnDocument: 'after' }
       );
       if (!job) break;
 

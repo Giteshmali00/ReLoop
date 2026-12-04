@@ -17,7 +17,7 @@
   - Student Dashboard, Admin Operations Console & Append-Only Audit Log
   - Transactional Outbox Worker (ID-image purge & orphan cleanup)
 - **Technology Stack**: MERN — MongoDB (Replica Set), Express.js, React 19 + Vite + Tailwind CSS, Node.js (TypeScript)
-- **Backend Architecture**: Modular monolith (`server/`) organized into `config -> routes -> middlewares -> validators -> controllers -> services -> repositories -> models` plus `jobs` (Outbox worker) and `integrations` (Storage adapter). Served alongside Vite/static frontend via `server.ts`.
+- **Backend Architecture**: Modular monolith in `backend/` (`backend/src/config`, `routes`, `middlewares`, `validators`, `controllers`, `services`, `repositories`, `models`, `jobs`, `integrations`, `utils`) plus `backend/tests/`. Root `server.ts` mounts `backend/src/app.ts` with Vite in development.
 - **Database**: MongoDB shared database / shared collections with immutable `tenantId` on all tenant-owned documents, compound tenant-first indexes, TTL session store, and multi-document replica-set transactions.
 - **Authentication Strategy**: Opaque server-managed session ID stored in `HttpOnly`, `SameSite=Lax`, `Secure` (production) cookie (`reloop_sid`), backed by MongoDB TTL sessions, scrypt password hashing, login throttling, and session rotation on login/password change.
 - **Authorization Strategy**: Deny-by-default server-side RBAC + tenant match (`session.tenantId === requestTenantId`) + live account status check (`active`) + verified-student gate + object-level ownership/participant checks. Admins do not trade as students.

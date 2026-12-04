@@ -43,6 +43,19 @@ export interface TenantContext {
   config: TenantConfig;
 }
 
+export interface PublicSellerSummary {
+  id: string;
+  name: string;
+  avatarUrl?: string;
+  verificationStatus: VerificationStatus;
+  college: string;
+  course?: string;
+  graduationYear?: number;
+  ratingAverage: number | null;
+  reviewCount: number;
+  completedHandovers: number;
+}
+
 export interface User {
   id: string;
   tenantId: string;
